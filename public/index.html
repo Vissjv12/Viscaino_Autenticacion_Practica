@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESPE Community</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <p class="eyebrow">Aplicaciones Distribuidas</p>
+      <h1>ESPE Community</h1>
+      <p>Una comunidad sencilla protegida por Keycloak.</p>
+      <div id="session-actions"></div>
+    </section>
+
+    <section id="private-view" class="card hidden">
+      <div class="toolbar">
+        <div>
+          <h2>Muro de la comunidad</h2>
+          <p id="profile"></p>
+        </div>
+        <button id="logout" class="secondary">Cerrar sesión</button>
+      </div>
+      <form id="post-form">
+        <label for="content">Nueva publicación</label>
+        <textarea id="content" maxlength="280" required placeholder="Comparte algo con la comunidad..."></textarea>
+        <button type="submit">Publicar</button>
+      </form>
+      <div id="posts"></div>
+    </section>
+
+    <section id="admin-view" class="card hidden">
+      <h2>Panel de administración</h2>
+      <p>Esta sección solo es visible para usuarios con el rol <strong>ADMIN</strong>.</p>
+    </section>
+  </main>
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

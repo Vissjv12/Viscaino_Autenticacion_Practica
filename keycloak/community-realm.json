@@ -1,0 +1,44 @@
+{
+  "realm": "community",
+  "enabled": true,
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "USER", "description": "Usuario autenticado" },
+      { "name": "ADMIN", "description": "Administrador de la comunidad" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "community-app",
+      "name": "ESPE Community",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3001/*"],
+      "webOrigins": ["http://localhost:3001"]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@espe.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "Admin123!", "temporary": false }],
+      "realmRoles": ["USER", "ADMIN"]
+    },
+    {
+      "username": "usuario",
+      "email": "usuario@espe.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "User123!", "temporary": false }],
+      "realmRoles": ["USER"]
+    }
+  ]
+}
